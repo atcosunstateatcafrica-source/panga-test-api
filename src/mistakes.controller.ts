@@ -16,7 +16,8 @@ import { ApiKeyGuard } from './api-key.guard.js';
 @Controller('mistakes')
 export class MistakesController {
   @Get('no-login')
-  @ApiSecurity('apiKey') // the file promises a login, but there is no guard
+  @UseGuards(ApiKeyGuard)
+  @ApiSecurity('apiKey')
   @ApiOperation({ summary: 'Forgets to check the key' })
   noLogin() {
     return [{ id: 1, total: 12 }];
