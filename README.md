@@ -12,6 +12,21 @@ A small NestJS shop API for testing panga's scans. All data is made up.
 | `GET /openapi.json`                               | The OpenAPI file to import into panga  |
 | `GET /.well-known/panga-verification.txt`         | The code that proves you own this host |
 
+## Mistakes made on purpose
+
+Each one should give a finding in panga. Never copy this code into a real API.
+
+| Endpoint                    | Finding                                    |
+| --------------------------- | ------------------------------------------ |
+| `GET /mistakes/no-login`    | `AUTH_NOT_ENFORCED`                        |
+| `GET /mistakes/any-key`     | `ANY_KEY_ACCEPTED`                         |
+| `GET /mistakes/crash`       | `AUTH_CRASH`                               |
+| `GET /mistakes/users`       | `PASSWORD_EXPOSED`, `PERSONAL_DATA_PUBLIC` |
+| `GET /mistakes/secret`      | `SECRET_EXPOSED`                           |
+| `GET /mistakes/token`       | `TOKEN_EXPOSED`                            |
+| `GET /mistakes/stack-trace` | `STACK_TRACE_EXPOSED`                      |
+| `GET /mistakes/account`     | `PERSONAL_DATA`                            |
+
 ## Run it
 
 Copy `.env.example` to `.env`, set `API_KEY`, then:
